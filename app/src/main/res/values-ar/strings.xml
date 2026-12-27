@@ -79,7 +79,7 @@
 
     <string name="opening">جار فتح الوثيقة…</string>
     <string name="open_failed">تعذر فتح هذا الملف</string>
-    <string name="page_of">%1$d / %2$d</string>
+    <string name="page_of">\u2066%1$d / %2$d\u2069</string>
     <string name="go_to_page">الذهاب إلى الصفحة</string>
     <string name="page_range">الصفحة، من 1 إلى %1$d</string>
     <string name="go">انتقال</string>
@@ -88,11 +88,11 @@
     <string name="provisional_average">معدل مؤقت</string>
     <string name="annual_average">المعدل السنوي</string>
     <string name="credits">الأرصدة</string>
-    <string name="credits_of">%1$d / %2$d</string>
+    <string name="credits_of">\u2066%1$d / %2$d\u2069</string>
     <string name="credits_warning">مجموع أرصدة هذا السداسي %1$d بدلا من 30.</string>
     <string name="weighting">التنقيط: الامتحان / الأعمال الموجهة والتطبيقية</string>
-    <string name="weight_60">60 / 40</string>
-    <string name="weight_50">50 / 50</string>
+    <string name="weight_60">\u206660 / 40\u2069</string>
+    <string name="weight_50">\u206650 / 50\u2069</string>
     <string name="weight_exam">امتحان فقط</string>
     <string name="modules">المقاييس</string>
     <string name="add_module">إضافة مقياس</string>
@@ -108,7 +108,7 @@
     <string name="module_meta">المعامل %1$s · الرصيد %2$d</string>
 
     <string name="predictor">توقع النجاح</string>
-    <string name="predictor_body">اعرف النقطة المطلوبة بالضبط في الامتحان أو الاستدراك لبلوغ 10/20.</string>
+    <string name="predictor_body">اعرف النقطة المطلوبة بالضبط في الامتحان أو الاستدراك لبلوغ \u206610/20\u2069.</string>
     <string name="predictor_unlock">فتح لمدة 24 ساعة مقابل إعلان</string>
     <string name="predict_semester_exam">للنجاح في السداسي: في كل امتحان متبق</string>
     <string name="predict_semester_retake">للنجاح في السداسي: في كل استدراك</string>

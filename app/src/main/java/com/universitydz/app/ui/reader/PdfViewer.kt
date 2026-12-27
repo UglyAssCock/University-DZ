@@ -235,14 +235,17 @@ fun PdfViewer(
                                 if (event.changes.count { it.pressed } >= 2) {
                                     val centroid = event.calculateCentroid()
                                     if (centroid.isSpecified) {
+                                        state.stopAnimation()
                                         center = centroid
                                         pinched = true
                                         state.zoomBy(event.calculateZoom(), centroid, event.calculatePan())
                                     }
                                     event.changes.forEach { it.consume() }
+                                } else if (pinched) {
+                                    pinched = false
+                                    state.settle(scope, center)
                                 }
                             } while (event.changes.any { it.pressed })
-                            if (pinched) state.settle(scope, center)
                         }
                     }
                     .pointerInput(state) {

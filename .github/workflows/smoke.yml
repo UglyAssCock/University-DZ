@@ -17,6 +17,7 @@ jobs:
       # Release code path (R8), but debuggable and debug-signed so the test can seed data.
       - run: |
           sed -i 's/isMinifyEnabled = true/isMinifyEnabled = true; isDebuggable = true/; s/signingConfig = signingConfigs.findByName("release")/signingConfig = signingConfigs.getByName("debug")/' app/build.gradle.kts
+          sed -i 's#/main/data/catalog.json#/claude/great-darwin-bo1abp/smoke/catalog.json#' app/build.gradle.kts
           gradle assembleRelease
       - name: Emulator
         run: |

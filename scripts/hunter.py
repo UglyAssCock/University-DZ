@@ -372,6 +372,19 @@ class Document:
     first_page_pdf: Optional[bytes]
 
 
+STUDENT_LIST = re.compile(
+    r"notes? (?:de |du )?rattrapage|liste des etudiants|proces verbal|pv de deliberation"
+    r"|deliberations? du|قايمه الطلبه|محضر مداولات"
+)
+
+
+def is_student_list(document: Document) -> bool:
+    """Lists of students and marks are refused here, before any AI is involved."""
+    first_page = fold(f"{document.filename.replace('_', ' ')} {document.text}").replace("ة", "ه")
+    registration_numbers = re.findall(r"(?<!\d)\d{8,14}(?!\d)", document.text)
+    return len(registration_numbers) >= 6 or bool(STUDENT_LIST.search(first_page))
+
+
 class Rejected(Exception):
     """The URL answered, but it is permanently not a file we can publish."""
 
@@ -686,6 +699,10 @@ class Hunter:
                 continue
             if isinstance(found, Page):
                 queue = [link for link in found.links if link not in tried] + queue
+                continue
+            if is_student_list(found):
+                log(f"  - list of students or marks: {url[:110]}")
+                self.mark_seen(url, final_url)
                 continue
             known = {d.sha256 for d in documents} | self.hashes
             if found.sha256 in known or self.is_blocked(

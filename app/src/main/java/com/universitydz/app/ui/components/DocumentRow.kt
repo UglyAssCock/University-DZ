@@ -61,8 +61,10 @@ fun DocumentRow(
                 // where papers and corrections are listed together.
                 if (showModule || Category.of(item) == Category.EXAMS) {
                     Text(
-                        stringResource(item.badge()) +
-                            if (showModule) " · ${item.moduleName(isArabic)}" else "",
+                        joinFacts(
+                            stringResource(item.badge()),
+                            item.moduleName(isArabic).takeIf { showModule },
+                        ),
                         style = MaterialTheme.typography.labelMedium,
                         color = Domain.of(item.domain).tint().content,
                         maxLines = 1,
@@ -76,12 +78,12 @@ fun DocumentRow(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    listOfNotNull(
+                    joinFacts(
                         item.university,
                         item.year,
                         item.pages.takeIf { it > 0 }?.let { stringResource(R.string.page_count, it) },
                         formatSize(item.size),
-                    ).joinToString(" · "),
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

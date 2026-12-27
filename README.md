@@ -60,5 +60,6 @@ the next day.
 
 - PDFs belong to their authors. Each catalog entry keeps its `source_url`. Act quickly on removal
   requests.
-- The robot asks Gemini to refuse lists of students and marks, but no filter is perfect.
+- Lists of students and marks are refused by fixed rules, then by Gemini. No filter is perfect, so
+  look through the catalog now and then.
 - `app/debug.keystore` is public on purpose: it only lets a new test APK install over the old one.

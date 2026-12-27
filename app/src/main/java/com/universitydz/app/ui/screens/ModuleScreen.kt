@@ -44,6 +44,7 @@ import com.universitydz.app.ui.components.EmptyState
 import com.universitydz.app.ui.components.SectionTitle
 import com.universitydz.app.ui.components.findActivity
 import com.universitydz.app.ui.components.formatSize
+import com.universitydz.app.ui.components.joinFacts
 import com.universitydz.app.ui.theme.isArabic
 
 @Composable
@@ -75,7 +76,7 @@ fun ModuleScreen(
         topBar = {
             BackTopBar(
                 title = documents.firstOrNull()?.moduleName(isArabic) ?: module,
-                subtitle = "$domain · ${level?.code.orEmpty()} · ${stringResource(R.string.semester_n, number)}",
+                subtitle = joinFacts(domain, level?.code, stringResource(R.string.semester_n, number)),
                 onBack = onBack,
             )
         },

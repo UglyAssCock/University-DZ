@@ -63,6 +63,13 @@ fun Context.findActivity(): Activity {
 fun formatNumber(value: Double, decimals: Int): String =
     String.format(Locale.FRANCE, "%.${decimals}f", value)
 
+/**
+ * Joins short facts with dots. Each one is isolated (U+2068, U+2069), so that French names and
+ * numbers keep their place inside an Arabic line.
+ */
+fun joinFacts(vararg facts: String?): String =
+    facts.filterNotNull().joinToString(" · ") { "\u2068$it\u2069" }
+
 @Composable
 fun formatSize(bytes: Long): String {
     val megabytes = bytes / (1024.0 * 1024.0)

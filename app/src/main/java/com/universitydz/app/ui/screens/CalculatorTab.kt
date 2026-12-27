@@ -54,6 +54,7 @@ import com.universitydz.app.ui.components.SectionTitle
 import com.universitydz.app.ui.components.Segmented
 import com.universitydz.app.ui.components.findActivity
 import com.universitydz.app.ui.components.formatNumber
+import com.universitydz.app.ui.components.joinFacts
 
 /** Digits of equal width, so that columns of grades line up. */
 private fun TextStyle.tabular() = copy(fontFeatureSettings = "tnum")
@@ -222,8 +223,10 @@ private fun ModuleGradeRow(module: ModuleGrades, modifier: Modifier = Modifier, 
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    stringResource(R.string.module_meta, compactNumber(module.coefficient), module.credit) +
-                        " · " + module.weighting.label(),
+                    joinFacts(
+                        stringResource(R.string.module_meta, compactNumber(module.coefficient), module.credit),
+                        module.weighting.label(),
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

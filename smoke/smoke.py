@@ -51,14 +51,15 @@ it("b1","Droit","L2","S3","Droit commercial","قانون تجاري","Cours","م
 print(adb("install","-r",sys.argv[1]).stdout[-200:])
 def put(txt,dst):
     open("tmpf","wb").write(txt); adb("push","tmpf","/data/local/tmp/f"); sh("chmod 644 /data/local/tmp/f"); sh(f"run-as {P} sh -c 'mkdir -p files/datastore files/pdfs; cp /data/local/tmp/f files/{dst}'")
-put(json.dumps({"etag":None,"catalog":{"items":I}}).encode(),"datastore/catalog.json")
 put(json.dumps({"downloads":[I[0]],"favorites":[I[5]]}).encode(),"datastore/library.json"); put(data,"pdfs/a1.pdf")
 mods=[dict(id="1",name="Analyse 1",coefficient=4.0,credit=6,continuous=12.0,exam=7.5),dict(id="2",name="Algèbre 1",coefficient=3.0,credit=6,continuous=11.0),dict(id="3",name="Anglais",coefficient=1.0,credit=18,weighting="EXAM_ONLY",exam=13.0)]
 put(json.dumps({"semesters":[mods,[]]}).encode(),"datastore/calculator.json")
 sh("settings put system pointer_location 0; settings put secure immersive_mode_confirmations confirmed")
 
 w,h=map(int,re.findall(r"(\d+)x(\d+)",sh("wm size"))[-1]); d=2.625
-sh("cmd locale set-app-locales "+P+" --locales fr"); restart(); expect("Domaines")
+sh("cmd locale set-app-locales "+P+" --locales fr"); restart(); expect("Domaines"); expect("6 documents")
+if any("Pas de connexion" in n[0] for n in nodes()): fails.append("sync")
+tap("Mathématiques et Informatique"); tap("L2"); tap("Semestre 2",must=False); tap("Semestre 4"); tap("Systèmes d'exploitation 1"); tap("Cours de systèmes",exact=False); expect("1 / 71"); shot("00_real"); restart()
 tap("Mathématiques et Informatique"); expect("Analyse 1"); time.sleep(3); shot("01_domain")
 tap("Analyse 1"); tap("Examen final",exact=False); expect("1 / 60"); shot("02_reader")
 tap(" / 60",exact=False); time.sleep(2); sh("input text 42"); time.sleep(1); shot("03_dialog"); tap("Aller"); expect("42 / 60"); shot("04_p42")
@@ -68,10 +69,13 @@ monkey(f"Tap({w//2},{h//2},40)","UserWait(90)",f"Tap({w//2},{h//2},40)")
 monkey(f"PinchZoom({w//2-60},{h//2-60},{w//2-400},{h//2-500},{w//2+60},{h//2+60},{w//2+400},{h//2+500},20)"); shot("07_pinch"); expect("42 / 60")
 monkey(f"PinchZoom({w//2-400},{h//2-500},{w//2-40},{h//2-40},{w//2+400},{h//2+500},{w//2+40},{h//2+40},20)"); shot("08_pinchout"); expect(" / 60")
 y=int((96+28)*d+(h-(56+192)*d)*41/59)
-monkey(f"Drag({w//2},{h//2},{w//2},{h//2-60},5)","UserWait(500)",f"Drag({w-25},{y},{w-25},{int(h*.9)},25)"); shot("09_thumb"); expect("60 / 60")
-monkey(f"Tap({w//2},{h//2},40)"); time.sleep(1); shot("10_full"); alive("reader")
+monkey(f"Drag({w//2},{h//2},{w//2},{h//2-60},5)","UserWait(500)",f"Drag({w-25},{y},{w-25},{int(h*.9)},25)"); shot("09_thumb"); monkey(f"Tap({w//2},{h//2},40)"); expect("60 / 60")
+shot('10_full'); alive("reader")
 restart(); tap("Moyenne"); expect("Moyenne provisoire"); shot("11_calc")
-sh(f"input swipe {w//2} {h*3//4} {w//2} {h//5} 400"); time.sleep(1); tap("Débloquer 24 h avec une publicité"); time.sleep(10); shot("12_ad")
+sh(f"input swipe {w//2} {h*3//4} {w//2} {h//5} 400"); time.sleep(1); tap("Débloquer 24 h avec une publicité"); time.sleep(45); print("AD",[n for n in nodes() if n[0]][:20]); shot("12_ad")
+for t in ("Close","Fermer"): 
+    if tap(t,exact=False,must=False): break
+time.sleep(3); shot("12b_after"); expect("Pour valider")
 restart(); tap("Moyenne"); tap("Ajouter un module"); shot("13_editor"); restart()
 s=json.dumps({"theme":"SYSTEM","predictorUnlockedUntil":int(time.time()*1000)+10**8}).encode(); sh(f"am force-stop {P}"); put(s,"datastore/settings.json")
 restart(); tap("Moyenne"); sh(f"input swipe {w//2} {h*3//4} {w//2} {h//5} 400"); time.sleep(1); expect("Pour valider"); shot("14_predict")
@@ -84,7 +88,7 @@ restart(); tap("Module, cours, examen…"); time.sleep(1); sh("input text algebr
 alive("end"); print("CRASHLOG",[l for l in sh("logcat -d -b crash").splitlines() if "universitydz" in l][:20]); print("FAILS",fails)
 from PIL import Image
 import base64,io,glob
-for g in range(0,24,6):
+for g in range(0,30,6):
     fs=sorted(glob.glob("shots/*.png"))[g:g+6]
     if not fs: break
     ims=[Image.open(x).convert("RGB").resize((360,800)) for x in fs]; W=Image.new("RGB",(360*len(ims),800)); [W.paste(i,(360*k,0)) for k,i in enumerate(ims)]
