@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">University DZ</string>
+
+    <string name="tab_browse">Accueil</string>
+    <string name="tab_favorites">Favoris</string>
+    <string name="tab_offline">Hors ligne</string>
+    <string name="tab_calculator">Moyenne</string>
+
+    <string name="back">Retour</string>
+    <string name="cancel">Annuler</string>
+    <string name="retry">Réessayer</string>
+    <string name="save">Enregistrer</string>
+    <string name="delete">Supprimer</string>
+    <string name="clear">Effacer</string>
+
+    <string name="settings">Réglages</string>
+    <string name="language">Langue</string>
+    <string name="theme">Apparence</string>
+    <string name="theme_system">Système</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="report">Signaler un document ou demander son retrait</string>
+
+    <string name="search_hint">Module, cours, examen…</string>
+    <string name="search_start">Cherchez un module, une année ou une université, en français ou en arabe.</string>
+    <string name="search_none">Aucun résultat pour « %1$s »</string>
+
+    <string name="domains">Domaines</string>
+    <string name="domain_ST">Sciences et Technologies</string>
+    <string name="domain_SM">Sciences de la Matière</string>
+    <string name="domain_MI">Mathématiques et Informatique</string>
+    <string name="domain_SNV">Sciences de la Nature et de la Vie</string>
+    <string name="domain_STU">Sciences de la Terre et de l\'Univers</string>
+    <string name="domain_SEGC">Sciences Économiques, de Gestion et Commerciales</string>
+    <string name="domain_Droit">Droit et Sciences Politiques</string>
+    <string name="domain_LL">Lettres et Langues</string>
+    <string name="domain_SHS">Sciences Humaines et Sociales</string>
+    <plurals name="documents">
+        <item quantity="one">%1$d document</item>
+        <item quantity="many">%1$d documents</item>
+        <item quantity="other">%1$d documents</item>
+    </plurals>
+    <string name="semester_n">Semestre %1$d</string>
+
+    <string name="all">Tout</string>
+    <string name="cat_cours">Cours</string>
+    <string name="cat_td">TD</string>
+    <string name="cat_tp">TP</string>
+    <string name="cat_exams">Examens + Corrigés</string>
+    <string name="cat_exam">Examen</string>
+    <string name="cat_solution">Corrigé</string>
+    <string name="cat_summaries">Résumés</string>
+    <string name="cat_theses">Mémoires</string>
+
+    <string name="sync_offline">Pas de connexion. Vous voyez la dernière version enregistrée.</string>
+    <string name="empty_catalog_title">Le catalogue est vide</string>
+    <string name="empty_catalog_body">De nouveaux documents sont ajoutés chaque jour. Tirez vers le bas pour actualiser.</string>
+    <string name="empty_semester_title">Rien pour ce semestre</string>
+    <string name="empty_semester_body">Les documents apparaîtront ici dès leur publication.</string>
+    <string name="empty_favorites_title">Aucun favori</string>
+    <string name="empty_favorites_body">Touchez l\'étoile d\'un document pour le retrouver ici.</string>
+    <string name="empty_offline_title">Aucun document hors ligne</string>
+    <string name="empty_offline_body">Chaque PDF ouvert ou téléchargé reste disponible ici, même sans connexion.</string>
+
+    <string name="favorite_add">Ajouter aux favoris</string>
+    <string name="favorite_remove">Retirer des favoris</string>
+    <string name="download">Télécharger</string>
+    <string name="downloaded">Disponible hors ligne</string>
+    <string name="download_failed">Téléchargement impossible. Vérifiez votre connexion.</string>
+    <string name="download_all">Tout télécharger (%1$s)</string>
+    <string name="download_all_title">Télécharger tout le module</string>
+    <string name="download_all_body">Regardez une courte publicité pour enregistrer tous les documents de ce module (%1$s).</string>
+    <string name="watch_ad">Regarder la publicité</string>
+    <string name="ad_loading">Chargement…</string>
+    <string name="size_mb">%1$s Mo</string>
+    <string name="page_count">%1$d p.</string>
+
+    <string name="opening">Ouverture du document…</string>
+    <string name="open_failed">Ce PDF ne peut pas être ouvert</string>
+    <string name="page_of">%1$d / %2$d</string>
+    <string name="go_to_page">Aller à la page</string>
+    <string name="page_range">Page, de 1 à %1$d</string>
+    <string name="go">Aller</string>
+
+    <string name="semester_average">Moyenne du semestre</string>
+    <string name="provisional_average">Moyenne provisoire</string>
+    <string name="annual_average">Moyenne annuelle</string>
+    <string name="credits">Crédits</string>
+    <string name="credits_of">%1$d / %2$d</string>
+    <string name="credits_warning">Ce semestre totalise %1$d crédits au lieu de 30.</string>
+    <string name="weighting">Notation : examen / TD-TP</string>
+    <string name="weight_60">60 / 40</string>
+    <string name="weight_50">50 / 50</string>
+    <string name="weight_exam">Examen seul</string>
+    <string name="modules">Modules</string>
+    <string name="add_module">Ajouter un module</string>
+    <string name="edit_module">Modifier le module</string>
+    <string name="empty_modules">Ajoutez vos modules avec leur coefficient et leur crédit pour calculer votre moyenne.</string>
+    <string name="module_name">Nom du module</string>
+    <string name="coefficient">Coefficient</string>
+    <string name="credit">Crédit</string>
+    <string name="td_grade">Note TD-TP</string>
+    <string name="exam_grade">Note examen</string>
+    <string name="retake_grade">Note rattrapage (si passé)</string>
+    <string name="grade_hint">Sur 20. Laissez vide si vous ne l\'avez pas encore.</string>
+    <string name="module_meta">Coef. %1$s · %2$d crédits</string>
+
+    <string name="predictor">Prévision de réussite</string>
+    <string name="predictor_body">Découvrez la note exacte à obtenir à l\'examen ou au rattrapage pour atteindre 10/20.</string>
+    <string name="predictor_unlock">Débloquer 24 h avec une publicité</string>
+    <string name="predict_semester_exam">Pour valider le semestre : à chaque examen restant</string>
+    <string name="predict_semester_retake">Pour valider le semestre : à chaque rattrapage</string>
+    <string name="predict_semester_done">Semestre validé</string>
+    <string name="predict_semester_impossible">Même avec 20 partout, le semestre reste sous 10.</string>
+    <string name="predict_module_exam">Examen</string>
+    <string name="predict_module_retake">Rattrapage</string>
+    <string name="predict_module_done">Validé</string>
+    <string name="predict_module_impossible">Hors de portée</string>
+    <string name="predict_module_need_td">Ajoutez la note TD-TP</string>
+    <string name="predict_semester_need_td">Ajoutez toutes les notes TD-TP pour voir la note à viser pour le semestre.</string>
+    <string name="predict_modules_header">Pour valider chaque module seul</string>
+</resources>

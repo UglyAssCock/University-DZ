@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_browse">الرئيسية</string>
+    <string name="tab_favorites">المفضلة</string>
+    <string name="tab_offline">دون اتصال</string>
+    <string name="tab_calculator">المعدل</string>
+
+    <string name="back">رجوع</string>
+    <string name="cancel">إلغاء</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="save">حفظ</string>
+    <string name="delete">حذف</string>
+    <string name="clear">مسح</string>
+
+    <string name="settings">الإعدادات</string>
+    <string name="language">اللغة</string>
+    <string name="theme">المظهر</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="report">الإبلاغ عن وثيقة أو طلب حذفها</string>
+
+    <string name="search_hint">مقياس، درس، امتحان…</string>
+    <string name="search_start">ابحث عن مقياس أو سنة أو جامعة، بالعربية أو بالفرنسية.</string>
+    <string name="search_none">لا توجد نتائج لـ «%1$s»</string>
+
+    <string name="domains">الميادين</string>
+    <string name="domain_ST">علوم وتكنولوجيا</string>
+    <string name="domain_SM">علوم المادة</string>
+    <string name="domain_MI">رياضيات وإعلام آلي</string>
+    <string name="domain_SNV">علوم الطبيعة والحياة</string>
+    <string name="domain_STU">علوم الأرض والكون</string>
+    <string name="domain_SEGC">علوم اقتصادية وتسيير وعلوم تجارية</string>
+    <string name="domain_Droit">حقوق وعلوم سياسية</string>
+    <string name="domain_LL">آداب ولغات</string>
+    <string name="domain_SHS">علوم إنسانية واجتماعية</string>
+    <plurals name="documents">
+        <item quantity="zero">لا توجد وثائق</item>
+        <item quantity="one">وثيقة واحدة</item>
+        <item quantity="two">وثيقتان</item>
+        <item quantity="few">%1$d وثائق</item>
+        <item quantity="many">%1$d وثيقة</item>
+        <item quantity="other">%1$d وثيقة</item>
+    </plurals>
+    <string name="semester_n">السداسي %1$d</string>
+
+    <string name="all">الكل</string>
+    <string name="cat_cours">دروس</string>
+    <string name="cat_td">أعمال موجهة</string>
+    <string name="cat_tp">أعمال تطبيقية</string>
+    <string name="cat_exams">امتحانات + حلول</string>
+    <string name="cat_exam">امتحان</string>
+    <string name="cat_solution">حل</string>
+    <string name="cat_summaries">ملخصات</string>
+    <string name="cat_theses">مذكرات</string>
+
+    <string name="sync_offline">لا يوجد اتصال. تشاهد آخر نسخة محفوظة.</string>
+    <string name="empty_catalog_title">الفهرس فارغ</string>
+    <string name="empty_catalog_body">تضاف وثائق جديدة كل يوم. اسحب إلى الأسفل للتحديث.</string>
+    <string name="empty_semester_title">لا شيء لهذا السداسي</string>
+    <string name="empty_semester_body">ستظهر الوثائق هنا فور نشرها.</string>
+    <string name="empty_favorites_title">لا توجد مفضلة</string>
+    <string name="empty_favorites_body">المس نجمة أي وثيقة لتجدها هنا.</string>
+    <string name="empty_offline_title">لا توجد وثائق محفوظة</string>
+    <string name="empty_offline_body">كل ملف تفتحه أو تحمله يبقى متاحا هنا حتى دون اتصال.</string>
+
+    <string name="favorite_add">إضافة إلى المفضلة</string>
+    <string name="favorite_remove">إزالة من المفضلة</string>
+    <string name="download">تحميل</string>
+    <string name="downloaded">متاح دون اتصال</string>
+    <string name="download_failed">تعذر التحميل. تحقق من اتصالك.</string>
+    <string name="download_all">تحميل الكل (%1$s)</string>
+    <string name="download_all_title">تحميل المقياس كاملا</string>
+    <string name="download_all_body">شاهد إعلانا قصيرا لحفظ كل وثائق هذا المقياس (%1$s).</string>
+    <string name="watch_ad">مشاهدة الإعلان</string>
+    <string name="ad_loading">جار التحميل…</string>
+    <string name="size_mb">%1$s م.ب</string>
+    <string name="page_count">%1$d ص</string>
+
+    <string name="opening">جار فتح الوثيقة…</string>
+    <string name="open_failed">تعذر فتح هذا الملف</string>
+    <string name="page_of">%1$d / %2$d</string>
+    <string name="go_to_page">الذهاب إلى الصفحة</string>
+    <string name="page_range">الصفحة، من 1 إلى %1$d</string>
+    <string name="go">انتقال</string>
+
+    <string name="semester_average">معدل السداسي</string>
+    <string name="provisional_average">معدل مؤقت</string>
+    <string name="annual_average">المعدل السنوي</string>
+    <string name="credits">الأرصدة</string>
+    <string name="credits_of">%1$d / %2$d</string>
+    <string name="credits_warning">مجموع أرصدة هذا السداسي %1$d بدلا من 30.</string>
+    <string name="weighting">التنقيط: الامتحان / الأعمال الموجهة والتطبيقية</string>
+    <string name="weight_60">60 / 40</string>
+    <string name="weight_50">50 / 50</string>
+    <string name="weight_exam">امتحان فقط</string>
+    <string name="modules">المقاييس</string>
+    <string name="add_module">إضافة مقياس</string>
+    <string name="edit_module">تعديل المقياس</string>
+    <string name="empty_modules">أضف مقاييسك مع المعامل والرصيد لحساب معدلك.</string>
+    <string name="module_name">اسم المقياس</string>
+    <string name="coefficient">المعامل</string>
+    <string name="credit">الرصيد</string>
+    <string name="td_grade">نقطة الأعمال الموجهة</string>
+    <string name="exam_grade">نقطة الامتحان</string>
+    <string name="retake_grade">نقطة الاستدراك (إن وجدت)</string>
+    <string name="grade_hint">من 20. اتركها فارغة إن لم تحصل عليها بعد.</string>
+    <string name="module_meta">المعامل %1$s · الرصيد %2$d</string>
+
+    <string name="predictor">توقع النجاح</string>
+    <string name="predictor_body">اعرف النقطة المطلوبة بالضبط في الامتحان أو الاستدراك لبلوغ 10/20.</string>
+    <string name="predictor_unlock">فتح لمدة 24 ساعة مقابل إعلان</string>
+    <string name="predict_semester_exam">للنجاح في السداسي: في كل امتحان متبق</string>
+    <string name="predict_semester_retake">للنجاح في السداسي: في كل استدراك</string>
+    <string name="predict_semester_done">السداسي مكتسب</string>
+    <string name="predict_semester_impossible">حتى مع 20 في كل شيء يبقى المعدل تحت 10.</string>
+    <string name="predict_module_exam">الامتحان</string>
+    <string name="predict_module_retake">الاستدراك</string>
+    <string name="predict_module_done">مكتسب</string>
+    <string name="predict_module_impossible">غير ممكن</string>
+    <string name="predict_module_need_td">أضف نقطة الأعمال الموجهة</string>
+    <string name="predict_semester_need_td">أضف كل نقاط الأعمال الموجهة لمعرفة النقطة المطلوبة للسداسي.</string>
+    <string name="predict_modules_header">لاكتساب كل مقياس على حدة</string>
+</resources>

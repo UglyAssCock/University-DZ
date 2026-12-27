@@ -1,0 +1,12 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+__pycache__/
+*.pyc
+# Release signing keys must never be committed (app/debug.keystore is public on purpose).
+*.p12
+*.jks
