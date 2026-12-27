@@ -382,10 +382,14 @@ class Page:
 
 
 def duckduckgo(target: dict, focus: list[str]) -> list[str]:
+    """Links from up to five queries, most precise first, until there are enough."""
+    module, module_ar = target["module"], target["module_ar"]
     queries = [
-        f"site:.dz {target['module']} {focus[0]} filetype:pdf",
-        f"{target['module']} {target['level']} {focus[-1]} université Algérie pdf",
-        f"site:.dz {target['module_ar']} pdf",
+        f"site:.dz {module} {focus[0]} filetype:pdf",
+        f"{module} {focus[-1]} université Algérie pdf",
+        f"{module_ar} جامعة الجزائر pdf",
+        f"{module} cours polycopié univ dz pdf",
+        f"{module} {target['level']} examen corrigé TD univ dz",
     ]
     urls: list[str] = []
     for query in queries:
@@ -394,6 +398,8 @@ def duckduckgo(target: dict, focus: list[str]) -> list[str]:
             urls += [r["href"] for r in results if r.get("href")]
         except Exception as error:  # rate limit or "no results"
             log(f"    DuckDuckGo: {type(error).__name__} for {query!r}")
+        if len(order_urls(urls)) >= 20:
+            break
         time.sleep(3)
     return urls
 
@@ -666,7 +672,14 @@ class Hunter:
                 final_url, found = self.fetcher.fetch(url)
             except Rejected as error:
                 log(f"  - {error}: {url[:110]}")
-                self.seen[url_key(url)] = None
+                if "+" in urlparse(url).path and str(error).startswith("HTTP"):
+                    # Search results often write the spaces of a file name as "+".
+                    queue.insert(0, url.replace("+", "%20"))
+                else:
+                    self.mark_seen(url)
+                continue
+            except requests.exceptions.HTTPError as error:
+                log(f"  - HTTP {error.response.status_code}: {url[:110]}")
                 continue
             except Exception as error:  # server down: try again on a later pass
                 log(f"  - {type(error).__name__}: {url[:110]}")
