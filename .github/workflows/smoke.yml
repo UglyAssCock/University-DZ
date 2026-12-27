@@ -1,5 +1,6 @@
 name: Smoke (temporary)
 on: push
+concurrency: {group: smoke, cancel-in-progress: true}
 permissions:
   contents: read
 jobs:
@@ -20,10 +21,11 @@ jobs:
       - name: Emulator
         run: |
           export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH
+          export ANDROID_AVD_HOME=$HOME/avd; mkdir -p $ANDROID_AVD_HOME
           yes | sdkmanager --install "system-images;android-34;google_apis;x86_64" emulator >/dev/null 2>&1 || true
           echo no | avdmanager create avd -n t -k "system-images;android-34;google_apis;x86_64" -d pixel_6 >/dev/null
           (emulator -avd t -no-window -gpu swiftshader_indirect -no-audio -no-boot-anim -no-snapshot -memory 4096 >emu.log 2>&1 &)
-          timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          emulator -list-avds; timeout 200 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { cat emu.log; exit 1; }
           python smoke/smoke.py app/build/outputs/apk/release/app-release.apk
       - if: always()
         uses: actions/upload-artifact@v7
