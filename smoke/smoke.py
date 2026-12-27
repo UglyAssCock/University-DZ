@@ -15,16 +15,25 @@ def nodes():
         g=dict(re.findall(r'([\w-]+)="([^"]*)"',m.group(0))); b=list(map(int,re.findall(r"\d+",g["bounds"])))
         out.append((html.unescape(g["text"] or g["content-desc"]),(b[0]+b[2])//2,(b[1]+b[3])//2))
     return out
-def tap(t,exact=True,last=False,must=True):
-    ns=[n for n in nodes() if (n[0]==t if exact else t in n[0])]
-    if not ns:
-        print("MISSING",t); 
-        if must: fails.append(t); print([n[0] for n in nodes() if n[0]])
-        return False
-    n=ns[-1 if last else 0]; sh(f"input tap {n[1]} {n[2]}"); time.sleep(1.3); return True
+def tap(t,exact=True,must=True):
+    for _ in range(5):
+        ns=[n for n in nodes() if (n[0]==t if exact else t in n[0])]
+        if ns: sh(f"input tap {ns[0][1]} {ns[0][2]}"); time.sleep(2); return True
+        time.sleep(1)
+    print("MISSING",t)
+    if must: fails.append(t); print([n[0] for n in nodes() if n[0]])
 def expect(t):
-    ok=any(t in n[0] for n in nodes()); print("EXPECT",t,ok,flush=True)
-    if not ok: fails.append("expect "+t); print([n[0] for n in nodes() if n[0]])
+    for _ in range(5):
+        ns=nodes(); ok=any(t in n[0] for n in ns)
+        if ok: break
+        time.sleep(1)
+    print("EXPECT",t,ok,flush=True)
+    if not ok: fails.append("expect "+t); print([n[0] for n in ns if n[0]])
+def monkey(*ev):
+    open("m","w").write("type= raw events\ncount= 1\nspeed= 1.0\nstart data >>\n"+"\n".join(ev)+"\n"); adb("push","m","/data/local/tmp/m"); o=sh("monkey -f /data/local/tmp/m 1"); print("monkey",o[-150:].strip()); time.sleep(2)
+def back(n=1):
+    for _ in range(n): sh("input keyevent 4"); time.sleep(2)
+def restart(): sh(f"am force-stop {P}"); sh(f"am start -W -n {P}/.MainActivity"); time.sleep(4)
 def alive(w):
     if not sh(f"pidof {P}").strip(): fails.append("crash at "+w); print(sh("logcat -d -b crash")[-4000:])
 f=FPDF(); f.set_font("Helvetica",size=16)
@@ -47,31 +56,32 @@ put(json.dumps({"downloads":[I[0]],"favorites":[I[5]]}).encode(),"datastore/libr
 mods=[dict(id="1",name="Analyse 1",coefficient=4.0,credit=6,continuous=12.0,exam=7.5),dict(id="2",name="Algèbre 1",coefficient=3.0,credit=6,continuous=11.0),dict(id="3",name="Anglais",coefficient=1.0,credit=18,weighting="EXAM_ONLY",exam=13.0)]
 put(json.dumps({"semesters":[mods,[]]}).encode(),"datastore/calculator.json")
 sh("settings put system pointer_location 0; settings put secure immersive_mode_confirmations confirmed")
-start=lambda:(sh(f"am start -W -n {P}/.MainActivity"),time.sleep(5))
-start(); alive("start"); expect("Domaines") if True else 0; shot("01_home")
-sh("cmd locale set-app-locales "+P+" --locales fr"); time.sleep(3); shot("02_home_fr")
-tap("Mathématiques et Informatique"); expect("Analyse 1"); time.sleep(4); shot("03_domain")
-tap("Analyse 1"); expect("Examens + Corrigés"); shot("04_module")
-tap("Examen final",exact=False); time.sleep(2); expect("1 / 60"); shot("05_reader")
-w,h=map(int,re.findall(r"(\d+)x(\d+)",sh("wm size"))[-1])
-sh(f"input swipe {w//2} {h*3//4} {w//2} {h//4} 150"); time.sleep(.1); open("shots/06_scroll.png","wb").write(adb("exec-out","screencap","-p").stdout)
-time.sleep(2); tap(" / 60",exact=False); sh("input text 42"); shot("07_dialog"); tap("Aller"); expect("42 / 60"); shot("08_page42")
-sh(f"input tap {w//2} {h//2} & input tap {w//2} {h//2}; wait"); time.sleep(1.5); shot("09_doubletap"); alive("zoom")
-sh(f"input swipe {w*3//4} {h//2} {w//4} {h//2} 300"); shot("10_pan")
-sh(f"input swipe {w//2} {h//2} {w//2} {h//2-200} 100"); sh(f"input swipe {w-30} {h*2//3} {w-30} {h//4} 900"); shot("11_thumb"); alive("reader")
-sh("input keyevent 4"); time.sleep(1); sh("input keyevent 4"); time.sleep(1); sh("input keyevent 4"); time.sleep(1); alive("back")
-tap("Moyenne"); shot("12_calc"); expect("Moyenne provisoire")
-sh(f"input swipe {w//2} {h*3//4} {w//2} {h//5} 300"); time.sleep(1); shot("13_calc2")
-tap("Débloquer 24 h avec une publicité"); time.sleep(12); shot("14_ad")
-tap("Ajouter un module",must=False); shot("15_editor"); sh("input keyevent 4"); time.sleep(1); alive("calc")
-tap("Favoris",must=False); shot("16_fav"); tap("Hors ligne",must=False); shot("17_offline")
-sh("cmd locale set-app-locales "+P+" --locales ar-DZ"); sh("cmd uimode night yes"); time.sleep(4)
-tap("الرئيسية"); shot("18_ar_dark"); expect("الميادين")
-tap("رياضيات وإعلام آلي"); shot("19_ar_domain"); tap("تحليل 1"); shot("20_ar_module"); tap("Examen final",exact=False); time.sleep(3); shot("21_ar_reader"); expect("60")
-sh("input keyevent 4"); time.sleep(1); sh("input keyevent 4"); time.sleep(1); sh("input keyevent 4"); time.sleep(1)
-tap("المعدل"); shot("22_ar_calc"); tap("الرئيسية"); tap("الإعدادات"); shot("23_ar_settings")
-sh("input keyevent 4"); time.sleep(1); tap("مقياس، درس، امتحان…"); sh("input text algebre"); time.sleep(1); shot("24_search"); expect("Algèbre")
-alive("end"); print(sh("logcat -d -b crash")[-3000:]); print("FAILS",fails)
+
+w,h=map(int,re.findall(r"(\d+)x(\d+)",sh("wm size"))[-1]); d=2.625
+sh("cmd locale set-app-locales "+P+" --locales fr"); restart(); expect("Domaines")
+tap("Mathématiques et Informatique"); expect("Analyse 1"); time.sleep(3); shot("01_domain")
+tap("Analyse 1"); tap("Examen final",exact=False); expect("1 / 60"); shot("02_reader")
+tap(" / 60",exact=False); time.sleep(2); sh("input text 42"); time.sleep(1); shot("03_dialog"); tap("Aller"); expect("42 / 60"); shot("04_p42")
+monkey(f"Tap({w//2},{h//2},40)","UserWait(90)",f"Tap({w//2},{h//2},40)"); shot("05_doubletap")
+sh(f"input swipe {w*3//4} {h//2} {w//4} {h//2} 400"); shot("06_pan")
+monkey(f"Tap({w//2},{h//2},40)","UserWait(90)",f"Tap({w//2},{h//2},40)")
+monkey(f"PinchZoom({w//2-60},{h//2-60},{w//2-400},{h//2-500},{w//2+60},{h//2+60},{w//2+400},{h//2+500},20)"); shot("07_pinch"); expect("42 / 60")
+monkey(f"PinchZoom({w//2-400},{h//2-500},{w//2-40},{h//2-40},{w//2+400},{h//2+500},{w//2+40},{h//2+40},20)"); shot("08_pinchout"); expect(" / 60")
+y=int((96+28)*d+(h-(56+192)*d)*41/59)
+monkey(f"Drag({w//2},{h//2},{w//2},{h//2-60},5)","UserWait(500)",f"Drag({w-25},{y},{w-25},{int(h*.9)},25)"); shot("09_thumb"); expect("60 / 60")
+monkey(f"Tap({w//2},{h//2},40)"); time.sleep(1); shot("10_full"); alive("reader")
+restart(); tap("Moyenne"); expect("Moyenne provisoire"); shot("11_calc")
+sh(f"input swipe {w//2} {h*3//4} {w//2} {h//5} 400"); time.sleep(1); tap("Débloquer 24 h avec une publicité"); time.sleep(10); shot("12_ad")
+restart(); tap("Moyenne"); tap("Ajouter un module"); shot("13_editor"); restart()
+s=json.dumps({"theme":"SYSTEM","predictorUnlockedUntil":int(time.time()*1000)+10**8}).encode(); sh(f"am force-stop {P}"); put(s,"datastore/settings.json")
+restart(); tap("Moyenne"); sh(f"input swipe {w//2} {h*3//4} {w//2} {h//5} 400"); time.sleep(1); expect("Pour valider"); shot("14_predict")
+tap("Hors ligne"); expect("Examen final"); shot("15_offline")
+sh("cmd locale set-app-locales "+P+" --locales ar-DZ"); sh("cmd uimode night yes"); time.sleep(2); restart(); expect("الميادين"); shot("16_ar_home")
+tap("رياضيات وإعلام آلي"); shot("17_ar_domain"); tap("تحليل 1"); shot("18_ar_module"); tap("Examen final",exact=False); expect("60"); shot("19_ar_reader")
+restart(); tap("المعدل"); shot("20_ar_calc"); sh(f"input swipe {w//2} {h*3//4} {w//2} {h//5} 400"); shot("21_ar_calc2"); restart(); tap("الإعدادات"); shot("22_ar_settings")
+tap("Français"); time.sleep(3); shot("23_switched"); expect("Réglages")
+restart(); tap("Module, cours, examen…"); time.sleep(1); sh("input text algebre"); time.sleep(1); expect("Résumé d'Algèbre"); shot("24_search")
+alive("end"); print("CRASHLOG",[l for l in sh("logcat -d -b crash").splitlines() if "universitydz" in l][:20]); print("FAILS",fails)
 from PIL import Image
 import base64,io,glob
 for g in range(0,24,6):

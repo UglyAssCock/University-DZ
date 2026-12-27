@@ -10,13 +10,19 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsIgnoringVisibility
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
@@ -41,23 +47,47 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import com.universitydz.app.AppViewModel
 import com.universitydz.app.R
 import com.universitydz.app.data.PdfItem
 import com.universitydz.app.ui.components.BackButton
 import com.universitydz.app.ui.components.DocumentActions
 import com.universitydz.app.ui.components.FavoriteButton
+import com.universitydz.app.ui.components.findActivity
+
+private val BarHeight = 56.dp
 
 private sealed interface ReaderState {
     data object Loading : ReaderState
     data object DownloadFailed : ReaderState
     data object Unreadable : ReaderState
     class Ready(val document: PdfDocument) : ReaderState
+}
+
+/** Hides the system bars together with the title bar, and brings them back on exit. */
+@Composable
+private fun FullScreen(enabled: Boolean) {
+    val view = LocalView.current
+    val window = LocalContext.current.findActivity().window
+    DisposableEffect(enabled) {
+        val controller = WindowCompat.getInsetsController(window, view)
+        if (enabled) {
+            controller.systemBarsBehavior =
+                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            controller.hide(WindowInsetsCompat.Type.systemBars())
+        }
+        onDispose { controller.show(WindowInsetsCompat.Type.systemBars()) }
+    }
 }
 
 @Composable
@@ -84,6 +114,7 @@ fun ReaderScreen(
         }
     }
 
+    FullScreen(enabled = !showBars && state is ReaderState.Ready)
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainerHighest)) {
         when (val current = state) {
             ReaderState.Loading -> Loading(actions.progress[id], Modifier.align(Alignment.Center))
@@ -112,11 +143,16 @@ fun ReaderScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ReaderBar(item: PdfItem?, actions: DocumentActions, onBack: () -> Unit) {
     Surface(color = MaterialTheme.colorScheme.surfaceContainer, shadowElevation = 3.dp) {
         Row(
-            Modifier.fillMaxWidth().statusBarsPadding().padding(4.dp),
+            Modifier
+                .fillMaxWidth()
+                .windowInsetsPadding(WindowInsets.statusBarsIgnoringVisibility)
+                .height(BarHeight)
+                .padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             BackButton(onBack)
@@ -134,6 +170,7 @@ private fun ReaderBar(item: PdfItem?, actions: DocumentActions, onBack: () -> Un
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Document(document: PdfDocument, showBars: Boolean, onTap: () -> Unit) {
     val viewer = rememberPdfViewerState(document)
@@ -141,10 +178,20 @@ private fun Document(document: PdfDocument, showBars: Boolean, onTap: () -> Unit
     var choosing by rememberSaveable { mutableStateOf(false) }
 
     Box(Modifier.fillMaxSize()) {
-        PdfViewer(document, viewer, onTap)
+        // Fixed insets, so the page does not move when the bars hide.
+        val statusBar = WindowInsets.statusBarsIgnoringVisibility.asPaddingValues()
+        PdfViewer(
+            document,
+            viewer,
+            onTap,
+            PaddingValues(top = statusBar.calculateTopPadding() + BarHeight, bottom = 88.dp),
+        )
         AnimatedVisibility(
             visible = showBars,
-            modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 20.dp),
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .windowInsetsPadding(WindowInsets.navigationBarsIgnoringVisibility)
+                .padding(bottom = 20.dp),
             enter = fadeIn(tween(200)),
             exit = fadeOut(tween(150)),
         ) {

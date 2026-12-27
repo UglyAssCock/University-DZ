@@ -25,6 +25,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.universitydz.app.R
+import com.universitydz.app.data.Category
 import com.universitydz.app.data.Domain
 import com.universitydz.app.data.PdfItem
 import com.universitydz.app.data.badge
@@ -56,14 +57,18 @@ fun DocumentRow(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(
-                    stringResource(item.badge()) +
-                        if (showModule) " · ${item.moduleName(isArabic)}" else "",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = Domain.of(item.domain).tint().content,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                // Inside a module the heading already names the category, except for exams,
+                // where papers and corrections are listed together.
+                if (showModule || Category.of(item) == Category.EXAMS) {
+                    Text(
+                        stringResource(item.badge()) +
+                            if (showModule) " · ${item.moduleName(isArabic)}" else "",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = Domain.of(item.domain).tint().content,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 Text(
                     item.title,
                     style = MaterialTheme.typography.titleMedium,

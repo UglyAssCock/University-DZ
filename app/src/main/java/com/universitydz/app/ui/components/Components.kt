@@ -137,6 +137,7 @@ fun <T> Segmented(
                     }
                 },
                 shape = SegmentedButtonDefaults.itemShape(index, options.size),
+                border = SegmentedButtonDefaults.borderStroke(MaterialTheme.colorScheme.outlineVariant),
                 icon = {},
             ) {
                 Text(label(option), maxLines = 1, overflow = TextOverflow.Ellipsis)

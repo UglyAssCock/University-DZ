@@ -21,6 +21,7 @@ import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
@@ -91,6 +92,9 @@ class PdfViewerState(val list: LazyListState, private val ratios: FloatArray) {
     var panX by mutableFloatStateOf(0f)
         private set
     var viewportWidth by mutableIntStateOf(0)
+
+    /** Space above the first page, under the title bar. It does not zoom. */
+    var topPadding by mutableIntStateOf(0)
     private var animation: Job? = null
 
     val pageCount: Int get() = ratios.size
@@ -110,7 +114,7 @@ class PdfViewerState(val list: LazyListState, private val ratios: FloatArray) {
             val info = list.layoutInfo
             val last = info.visibleItemsInfo.lastOrNull()
             if (last != null && last.index == pageCount - 1 &&
-                last.offset + last.size <= info.viewportEndOffset
+                last.offset + last.size <= info.viewportEndOffset - info.afterContentPadding
             ) {
                 return 1f
             }
@@ -144,7 +148,8 @@ class PdfViewerState(val list: LazyListState, private val ratios: FloatArray) {
 
     private fun zoomTo(target: Float, center: Offset, pan: Offset) {
         val factor = target / scale
-        val y = (list.firstVisibleItemScrollOffset + center.y) * factor - center.y - pan.y
+        val centerY = center.y - topPadding
+        val y = (list.firstVisibleItemScrollOffset + centerY) * factor - centerY - pan.y
         val x = (panX + center.x) * factor - center.x - pan.x
         scale = target
         panX = clampPan(x)
@@ -195,6 +200,7 @@ fun PdfViewer(
     document: PdfDocument,
     state: PdfViewerState,
     onTap: () -> Unit,
+    contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
 ) {
     val scope = rememberCoroutineScope()
@@ -204,6 +210,7 @@ fun PdfViewer(
         BoxWithConstraints(modifier.fillMaxSize().clipToBounds()) {
             val viewport = constraints.maxWidth
             state.viewportWidth = viewport
+            state.topPadding = with(LocalDensity.current) { contentPadding.calculateTopPadding().roundToPx() }
             // Pages stretch during a pinch and are drawn again, sharply, once it pauses.
             var renderWidth by remember(viewport) { mutableIntStateOf((viewport * state.scale).roundToInt()) }
             LaunchedEffect(viewport) {
@@ -248,6 +255,7 @@ fun PdfViewer(
             ) {
                 LazyColumn(
                     state = state.list,
+                    contentPadding = contentPadding,
                     modifier = Modifier.layout { measurable, constraints ->
                         val width = (constraints.maxWidth * state.scale).roundToInt()
                         val placeable = measurable.measure(Constraints.fixed(width, constraints.maxHeight))
@@ -315,7 +323,7 @@ private fun BoxScope.FastScroller(state: PdfViewerState, viewportHeight: Int) {
         }.distinctUntilChanged().collectLatest { (_, _, active) ->
             visible = true
             if (!active) {
-                delay(1_500)
+                delay(2_000)
                 visible = false
             }
         }
