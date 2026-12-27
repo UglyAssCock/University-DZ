@@ -12,6 +12,7 @@ import kotlin.math.roundToInt
 import kotlin.math.sqrt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -65,6 +66,8 @@ class PdfDocument private constructor(
     companion object {
         private const val CACHE_BYTES = 96 * 1024 * 1024
         private const val MAX_PIXELS = 7_000_000f
+
+        @OptIn(ExperimentalCoroutinesApi::class)
         private val dispatcher = Dispatchers.IO.limitedParallelism(1)
 
         /** Null when the file is damaged or protected by a password. */
